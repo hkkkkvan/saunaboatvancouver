@@ -1,0 +1,258 @@
+---
+import Art from '../components/Art.astro';
+import { VOYAGES, OCCASIONS, INCLUDED, VIDEOS, BOOK_URL, DATES_URL, CONTACT_URL, CITY_GUIDANCE_URL, CITY_CSO_URL } from '../data/site';
+const money = (n: number) => '$' + n.toLocaleString('en-CA');
+const feat = VOYAGES.find(v => v.featured)!;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauna Boat Vancouver · Private sauna voyages with Hot Voyage</title>
+<meta name="description" content="Book the whole sauna boat for your group. Private Hot Voyage cruises from Port Moody toward Indian Arm, with a hot cedar sauna and an optional ocean dip. From $1,200 CAD for up to 12 guests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Sauna Boat Vancouver</a>
+  <a class="btn sm" href={BOOK_URL}>Book Hot Voyage</a>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="offer">
+      <h1>Why choose Hot Voyage?</h1>
+      <p class="lede">Cruise from Port Moody toward Indian Arm with a hot cedar sauna, rooftop views, and an optional ocean dip at anchor.</p>
+      <p class="facts"><strong>Private voyages from $1,200 CAD</strong><span>Up to 12 guests</span><span>Captain included</span></p>
+      <a class="btn big" id="heroBook" href={BOOK_URL}>Book Hot Voyage</a>
+      <figure class="gallery">
+        <div class="g main"><Art kind="boat"/><span class="cap">The boat at anchor</span></div>
+        <div class="g"><Art kind="sauna"/><span class="cap">Cedar sauna</span></div>
+        <div class="g vid"><Art kind="party"/><span class="play" aria-hidden="true"></span><span class="cap">Guests celebrating</span></div>
+        <figcaption>Water entry takes place at anchor, when conditions allow and the captain approves. The $1,200 entry package is the two-hour Carraholly Point voyage in Burrard Inlet.</figcaption>
+      </figure>
+      <p class="ph">Placeholder art: swap in Hot Voyage photos and the guest video.</p>
+      <nav class="quick" aria-label="Page sections"><a href="#voyages">Voyages</a><a href="#occasions">Occasions</a><a href="#included">What's included</a><a href="#videos">Videos</a></nav>
+    </div>
+
+    <aside class="creek">
+      <div class="creekimg"><Art kind="creek"/><span class="cap">False Creek waterfront, downtown Vancouver</span></div>
+      <h2>Why skip the cold plunge in False Creek?</h2>
+      <p><mark>The City of Vancouver advises against swimming in False Creek.</mark></p>
+      <details>
+        <summary>Why swimming is discouraged</summary>
+        <p>Urban runoff and occasional <a href={CITY_CSO_URL}>combined sewer overflows</a> can affect water quality in False Creek. The City describes it as great for paddling and boating, but not swimming.</p>
+      </details>
+      <a class="link" href={CITY_GUIDANCE_URL}>Read the City's guidance</a>
+      <p class="small">Hot Voyage cruises Burrard Inlet and Indian Arm instead: forested shores, island anchorages, waterfall views on longer voyages, and optional dips.</p>
+      <p class="ph">Placeholder: use a correctly labelled, licensed False Creek photo.</p>
+    </aside>
+  </section>
+
+  <section class="band" id="voyages">
+    <div class="wrap">
+      <h2>Choose your destination</h2>
+      <p class="sub">Every voyage is the whole private boat for up to 12 guests, leaving from Port Moody. Pick a duration to see how far you'll cruise.</p>
+      <div class="mapwrap">
+        <div class="map" id="map" aria-label="3D route map from Port Moody to the selected destination">
+          <div class="mapfallback">Route map loading…</div>
+          <div class="labels" id="labels"></div>
+        </div>
+        <div class="pick">
+          <div class="chips" role="radiogroup" aria-label="Voyage length">
+            {VOYAGES.map(v => <button type="button" role="radio" class="chip" data-id={v.id} aria-checked={v.featured ? 'true' : 'false'}>{v.hours}h</button>)}
+          </div>
+          <div class="sel" id="sel" aria-live="polite">
+            <p class="selarea">{feat.area}</p>
+            <h3>{feat.destination}</h3>
+            <p class="selmeta">{feat.hours} hours · <strong>{money(feat.price)}</strong> whole boat</p>
+            <p class="selblurb">{feat.blurb}</p>
+            <a class="btn" href={feat.url}>Book this voyage</a>
+          </div>
+          <p class="small">Route sketch for illustration, not a navigation chart. The captain chooses the exact route and anchorage on the day.</p>
+        </div>
+      </div>
+
+      <ol class="rows">
+        {VOYAGES.map(v => (
+          <li class:list={['row', { feat: v.featured }]} data-id={v.id}>
+            <span class="dur">{v.hours}h</span>
+            <span class="dest"><b>{v.destination}</b><small>{v.area}{v.featured && ' · Recommended for more time'}</small></span>
+            <span class="price">{money(v.price)}</span>
+            <a class="btn sm" href={v.url}>Book</a>
+          </li>
+        ))}
+      </ol>
+      <p class="small">Prices in CAD for the whole boat, from hotvoyage.ca. Confirm current rates when booking.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="occasions">
+    <div class="wrap">
+      <h2>Find your experience</h2>
+      <p class="sub">Each one opens its own Hot Voyage booking page.</p>
+      <div class="occ">
+        {OCCASIONS.map(o => <a class="oc" href={o.url}><b>{o.name}</b><small>{o.meta}</small><span aria-hidden="true">→</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="included">
+    <div class="wrap">
+      <h2>What's included</h2>
+      <ul class="inc">
+        {INCLUDED.map(([t, d]) => <li><b>{t}</b><small>{d}</small></li>)}
+      </ul>
+      <p class="small">Bring a swimsuit, towel and water bottle. Hot Voyage runs rain or shine unless marine conditions are unsafe.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="videos">
+    <div class="wrap">
+      <div class="vhead"><h2>Videos from the water</h2><div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous video">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next video">›</button></div></div>
+      <div class="car" id="car" tabindex="0">
+        {VIDEOS.map(v => <div class="vc"><Art kind="party"/><span class="play" aria-hidden="true"></span><span class="cap">{v}</span></div>)}
+      </div>
+      <p class="ph">Placeholder tiles: these become Hot Voyage's guest videos.</p>
+      <div class="final">
+        <a class="btn big" href={DATES_URL}>Check Hot Voyage dates</a>
+        <a class="btn ghost big" href={CONTACT_URL}>Ask about your group</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><b>Sauna Boat Vancouver</b> · Private sauna voyages operated by Hot Voyage, departing Port Moody. Dock details are sent with your booking.</p>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn big" href={BOOK_URL}>Book Hot Voyage</a></div>
+
+<script is:inline define:vars={{ VOYAGES }}>window.__VOYAGES = VOYAGES;</script>
+<script>
+  import { initPicker } from '../scripts/picker';
+  initPicker();
+</script>
+
+<style is:global>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6ecd9,#1c111b);--card:light-dark(#fffaf1,#291a28);--ink:light-dark(#2b1a29,#f6ecd9);--muted:light-dark(#6b5566,#c9b6c3);
+ --plum:light-dark(#3f1d3b,#f3d9ea);--rasp:#c2185b;--rasp-d:#a0134a;--line:light-dark(#e6d6bb,#3d2a3b);--alt:light-dark(#efe0c6,#231622);--hl:#ffe45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;color:var(--plum);line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:28px;font-weight:700}
+a{color:inherit}
+p{margin:0 0 .9em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.small{font-size:14px;color:var(--muted)}
+.ph{font-size:13px;color:var(--muted);border:1px dashed currentColor;border-radius:8px;padding:4px 10px;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--rasp);color:#fff;font:600 16px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--rasp-d);transform:translateY(-1px)}
+.btn.big{min-height:58px;padding:0 34px;font-size:18px;box-shadow:0 10px 30px -12px rgba(194,24,91,.8)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum);box-shadow:none}
+.btn.ghost:hover{background:var(--plum);color:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.car:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 19px Outfit,sans-serif;color:var(--plum);text-decoration:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:40px;align-items:start}
+.offer .lede{font-size:clamp(18px,1.8vw,21px);max-width:58ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:17px;margin-bottom:20px}
+.facts strong{font:700 22px Outfit,sans-serif;color:var(--plum)}
+.facts span::before{content:"·";margin-right:18px;color:var(--muted)}
+.gallery{margin:26px 0 10px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,38vw,460px)}
+.g{position:relative;border-radius:18px;overflow:hidden;background:#cfd8d4}
+.g.main{grid-row:1/3}
+.cap{position:absolute;left:10px;bottom:10px;background:rgba(20,12,20,.62);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92)}
+.play::after{content:"";position:absolute;left:23px;top:18px;border:11px solid transparent;border-left:17px solid var(--rasp);border-right:0}
+.gallery figcaption{grid-column:1/-1;font-size:14px;color:var(--muted);padding-top:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.quick a{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;color:var(--plum);min-height:44px;display:inline-flex;align-items:center}
+
+.creek{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;font-size:15px;position:sticky;top:84px}
+.creek h2{font-size:21px;margin-top:14px}
+.creekimg{position:relative;height:130px;border-radius:12px;overflow:hidden}
+.creekimg .cap{font-size:12px}
+mark{background:var(--hl);color:#2b1a29;padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+details{margin:6px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--plum);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";margin-left:6px;transition:rotate .2s}
+details[open] summary::after{rotate:180deg}
+details p{color:var(--muted)}
+.link{color:var(--rasp);font-weight:600;display:inline-block;margin-bottom:12px}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.creek{position:static}}
+@media(max-width:600px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}.g.main{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.g:not(.main){aspect-ratio:1}.btn.big{width:100%}.facts span::before{display:none}}
+
+.band{padding:clamp(48px,7vw,96px) 0}
+.band.alt{background:var(--alt)}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:24px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:860px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;min-height:440px;border-radius:22px;overflow:hidden;background:linear-gradient(#cfe0df,#9fbfba)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapfallback{position:absolute;inset:0;display:grid;place-items:center;color:#2f5d63;font-weight:600}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-130%);background:#fffaf1;color:#3f1d3b;font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:opacity .3s}
+.lab.on{background:var(--rasp);color:#fff;font-size:13px;z-index:2}
+.lab.dock{background:#3f1d3b;color:#fff}
+.lab.dim{opacity:.55}
+.lab.region{background:none;box-shadow:none;color:#fff;font-style:italic;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+@media(max-width:600px){.map{min-height:360px}.lab:not(.on):not(.dock){display:none}}
+.pick{display:flex;flex-direction:column;gap:14px}
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chip{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--plum);font:700 16px Outfit,sans-serif;cursor:pointer}
+.chip[aria-checked=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.sel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;flex:1}
+.selarea{color:var(--muted);font-size:14px;margin:0 0 4px}
+.selmeta{font-size:18px}.selmeta strong{font:700 24px Outfit,sans-serif;color:var(--plum)}
+.selblurb{color:var(--muted)}
+
+.rows{list-style:none;padding:0;margin:28px 0 10px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;cursor:pointer;transition:border-color .2s}
+.row:hover,.row.on{border-color:var(--rasp)}
+.row.feat{border-width:2px;border-color:var(--plum)}
+.dur{font:800 22px Outfit,sans-serif;color:var(--plum)}
+.dest b{display:block}.dest small{color:var(--muted)}
+.price{font:700 19px Outfit,sans-serif;color:var(--plum);white-space:nowrap;text-align:right}
+@media(max-width:480px){.row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.row .btn{grid-column:2/-1;justify-self:start}}
+
+.occ{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.oc{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 44px 18px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:76px;transition:border-color .2s,transform .2s}
+.oc:hover{border-color:var(--rasp);transform:translateY(-2px)}
+.oc b{font:700 18px Outfit,sans-serif;color:var(--plum)}.oc small{color:var(--muted)}
+.oc span{position:absolute;right:18px;top:50%;translate:0 -50%;color:var(--rasp);font-size:20px}
+
+.inc{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.inc li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.inc li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:3px solid var(--rasp);border-bottom:3px solid var(--rasp);rotate:-45deg}
+.inc b{display:block;color:var(--plum)}.inc small{color:var(--muted)}
+
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.arrows{display:flex;gap:8px;margin-bottom:12px}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--plum);font-size:24px;cursor:pointer}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-bottom:10px}
+.vc{flex:0 0 min(78%,300px);aspect-ratio:9/14;position:relative;border-radius:18px;overflow:hidden;scroll-snap-align:start}
+.final{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.foot{padding-top:28px;padding-bottom:110px;color:var(--muted);font-size:14px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s;display:none}
+.sticky .btn{width:100%}
+.sticky.on{transform:none}
+@media(max-width:900px){.sticky{display:block}.top .btn{display:none}}
+</style>
+</body>
+</html>

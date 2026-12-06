@@ -1,0 +1,76 @@
+---
+// Placeholder illustrations. Swap each for a real photo or video (see README).
+interface Props { kind: 'boat' | 'sauna' | 'party' | 'creek' }
+const { kind } = Astro.props;
+const trees = (y: number, n: number, h: number, seed: number) => {
+  let s = seed; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  let d = `M0 ${y}`; let x = 0;
+  for (let i = 0; i < n; i++) { const w = 10 + r() * 14; const t = h * (0.6 + r() * 0.6); d += ` L${x + w / 2} ${y - t} L${x + w} ${y}`; x += w * 0.75; }
+  return d + ` L${x} ${y + 60} L0 ${y + 60}Z`;
+};
+---
+{kind === 'boat' && (
+<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: the sauna boat at anchor in a forested inlet">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3d8"/><stop offset="1" stop-color="#f3dfc1"/></linearGradient>
+    <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7f86"/><stop offset="1" stop-color="#1f4a52"/></linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sk)"/>
+  <path d="M0 250 L120 150 L210 210 L330 95 L450 200 L560 120 L690 215 L800 160 L800 300 L0 300Z" fill="#7d9aa0"/>
+  <path d={trees(300, 70, 70, 3)} fill="#3d6a4f"/>
+  <path d={trees(318, 80, 45, 11)} fill="#264d39"/>
+  <rect y="318" width="800" height="202" fill="url(#wa)"/>
+  <g fill="#fff" opacity=".18"><rect x="80" y="350" width="140" height="3" rx="2"/><rect x="520" y="372" width="200" height="3" rx="2"/><rect x="200" y="470" width="260" height="3" rx="2"/></g>
+  <g transform="translate(230 300)">
+    <ellipse cx="170" cy="118" rx="210" ry="14" fill="#0f2f35" opacity=".5"/>
+    <path d="M0 70 H360 L330 112 H30Z" fill="#f4f1ea"/>
+    <path d="M18 98 H342 L330 112 H30Z" fill="#20343a"/>
+    <rect x="40" y="10" width="190" height="60" fill="#b8693c"/>
+    <g fill="#8e4f2c">{[0,1,2,3,4,5].map(i => <rect x="40" y={16 + i * 9} width="190" height="2"/>)}</g>
+    <rect x="70" y="26" width="60" height="22" rx="3" fill="#ffd08a"/>
+    <rect x="160" y="22" width="34" height="48" fill="#6b3a20"/>
+    <rect x="30" y="4" width="210" height="8" fill="#2c2a2a"/>
+    <g stroke="#f4f1ea" stroke-width="3"><path d="M34 -18 H236"/>{[0,1,2,3,4,5,6].map(i => <path d={`M${36 + i * 33} -18 V4`}/>)}</g>
+    <rect x="200" y="-60" width="8" height="64" fill="#222"/>
+    <path d="M204 -64 c-12 -16 14 -26 2 -44 c-10 -14 10 -24 4 -38" stroke="#fff" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>
+    <g fill="#3f1d3b"><circle cx="80" cy="-32" r="6"/><rect x="75" y="-26" width="10" height="10" rx="3"/><circle cx="110" cy="-34" r="6"/><rect x="105" y="-28" width="10" height="12" rx="3"/></g>
+    <path d="M340 92 L384 140" stroke="#20343a" stroke-width="2"/>
+    <g stroke="#f4f1ea" stroke-width="3"><path d="M10 70 V120"/><path d="M22 70 V120"/>{[0,1,2].map(i => <path d={`M10 ${84 + i * 12} H22`}/>)}</g>
+  </g>
+</svg>
+)}
+{kind === 'sauna' && (
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: cedar sauna interior with benches and stove">
+  <rect width="400" height="300" fill="#c98a5a"/>
+  <g fill="#a96a3f">{Array.from({ length: 14 }, (_, i) => <rect y={i * 22} width="400" height="2"/>)}</g>
+  <rect x="210" y="40" width="150" height="90" rx="6" fill="#2b4f45"/>
+  <path d="M210 110 L250 80 L280 100 L320 70 L360 95 V130 H210Z" fill="#1d3b33"/>
+  <rect x="210" y="112" width="150" height="18" fill="#4f7f86"/>
+  <rect x="206" y="36" width="158" height="98" rx="8" fill="none" stroke="#7a4426" stroke-width="8"/>
+  <rect x="0" y="190" width="400" height="22" fill="#e0a877"/><rect x="0" y="212" width="400" height="10" fill="#8e4f2c"/>
+  <rect x="0" y="250" width="400" height="22" fill="#e0a877"/><rect x="0" y="272" width="400" height="28" fill="#8e4f2c"/>
+  <rect x="40" y="110" width="80" height="80" rx="6" fill="#2a2524"/>
+  <g fill="#6d6461"><circle cx="58" cy="108" r="10"/><circle cx="78" cy="104" r="11"/><circle cx="100" cy="108" r="10"/></g>
+  <rect x="58" y="140" width="44" height="22" rx="3" fill="#ff8a3d"/>
+  <path d="M70 92 c-8 -14 10 -22 2 -38 M92 90 c-8 -14 10 -22 2 -38" stroke="#fff" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/>
+</svg>
+)}
+{kind === 'party' && (
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: guests celebrating on the rooftop deck">
+  <rect width="400" height="300" fill="#e9b98d"/>
+  <path d="M0 170 L80 110 L160 150 L250 90 L330 140 L400 110 V200 H0Z" fill="#6f8f8a"/>
+  <rect y="200" width="400" height="100" fill="#2f5d63"/>
+  <rect x="40" y="190" width="320" height="16" fill="#f4f1ea"/>
+  <g fill="#3f1d3b">{[70,120,170,230,280,330].map((x, i) => <g><circle cx={x} cy={140 - (i % 2) * 6} r="11"/><rect x={x - 10} y={152 - (i % 2) * 6} width="20" height="38" rx="6"/><path d={`M${x - 8} ${158 - (i % 2) * 6} l-14 -30 M${x + 8} ${158 - (i % 2) * 6} l14 -30`} stroke="#3f1d3b" stroke-width="6" stroke-linecap="round"/></g>)}</g>
+  <g>{[[50,40,'#c2185b'],[140,30,'#ffe45c'],[220,50,'#fff'],[300,28,'#c2185b'],[360,60,'#ffe45c'],[100,80,'#fff'],[260,90,'#ffe45c']].map(([x,y,c]) => <rect x={x} y={y} width="8" height="14" rx="2" fill={c as string} transform={`rotate(30 ${x} ${y})`}/>)}</g>
+</svg>
+)}
+{kind === 'creek' && (
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for a False Creek waterfront photo">
+  <rect width="400" height="200" fill="#d8dde0"/>
+  <g fill="#9aa6ad">{[[20,60,30],[56,40,24],[86,70,36],[130,30,28],[164,55,40],[210,25,30],[246,65,34],[286,45,26],[318,35,40],[364,60,30]].map(([x,y,w]) => <rect x={x} y={y} width={w} height={140 - y}/>)}</g>
+  <rect y="140" width="400" height="60" fill="#7d939b"/>
+  <rect y="136" width="400" height="6" fill="#5f6d72"/>
+</svg>
+)}
+<style>svg{display:block;width:100%;height:100%}</style>
