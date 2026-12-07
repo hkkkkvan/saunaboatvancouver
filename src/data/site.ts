@@ -19,17 +19,18 @@ export type Voyage = {
   price: number;
   url: string;
   blurb: string;
+  highlight: string;
   featured?: boolean;
 };
 
 export const VOYAGES: Voyage[] = [
-  { id: 'v2', hours: 2, name: '2-Hour Nordic Ritual', destination: 'Carraholly Point', area: 'Burrard Inlet', price: 1200, url: `${HV}/2-hour-sauna-boat-session/`, blurb: 'The entry voyage. Heat, plunge and back to Port Moody.' },
-  { id: 'v3', hours: 3, name: '3-Hour Coastal Route', destination: 'Admiralty Point', area: 'Burrard Inlet', price: 1800, url: `${HV}/3-hour-sauna-boat-session/`, blurb: 'One more hour on the water for more rounds and a slower pace.', featured: true },
-  { id: 'v4', hours: 4, name: '4-Hour Jug Island Journey', destination: 'Jug Island', area: 'Mouth of Indian Arm', price: 2400, url: `${HV}/4-hour-sauna-boat-session/`, blurb: 'Into the mouth of Indian Arm with forested island views.' },
-  { id: 'v5', hours: 5, name: '5-Hour Twin Islands Voyage', destination: 'Twin Islands', area: 'Indian Arm', price: 3000, url: `${HV}/5-hour-sauna-boat-session/`, blurb: 'An island anchorage further up the fjord.' },
-  { id: 'v6', hours: 6, name: '6-Hour Silver Falls Expedition', destination: 'Silver Falls', area: 'Indian Arm', price: 3600, url: `${HV}/6-hour-sauna-boat-session/`, blurb: 'Anchor in view of Silver Falls, reachable only by boat.' },
-  { id: 'v7', hours: 7, name: '7-Hour Croker Island Voyage', destination: 'Croker Island', area: 'Indian Arm', price: 4200, url: `${HV}/7-hour-sauna-boat-session/`, blurb: 'Deep into Indian Arm to Croker Island.' },
-  { id: 'v8', hours: 8, name: '8-Hour Granite Falls Expedition', destination: 'Granite Falls', area: 'Head of Indian Arm', price: 4800, url: `${HV}/8-hour-sauna-boat-session/`, blurb: 'The full length of Indian Arm to Granite Falls.' },
+  { id: 'v2', hours: 2, name: '2-Hour Nordic Ritual', destination: 'Carraholly Point', area: 'Burrard Inlet', price: 1200, url: `${HV}/2-hour-sauna-boat-session/`, highlight: 'Short inlet cruise', blurb: 'The entry voyage. Heat, plunge and back to Port Moody.' },
+  { id: 'v3', hours: 3, name: '3-Hour Coastal Route', destination: 'Admiralty Point', area: 'Burrard Inlet', price: 1800, url: `${HV}/3-hour-sauna-boat-session/`, highlight: 'Mountain views', blurb: 'One more hour on the water for more rounds and a slower pace.', featured: true },
+  { id: 'v4', hours: 4, name: '4-Hour Jug Island Journey', destination: 'Jug Island', area: 'Mouth of Indian Arm', price: 2400, url: `${HV}/4-hour-sauna-boat-session/`, highlight: 'Forested shoreline', blurb: 'Into the mouth of Indian Arm with forested island views.' },
+  { id: 'v5', hours: 5, name: '5-Hour Twin Islands Voyage', destination: 'Twin Islands', area: 'Indian Arm', price: 3000, url: `${HV}/5-hour-sauna-boat-session/`, highlight: 'Island anchorage', blurb: 'An island anchorage further up the fjord.' },
+  { id: 'v6', hours: 6, name: '6-Hour Silver Falls Expedition', destination: 'Silver Falls', area: 'Indian Arm', price: 3600, url: `${HV}/6-hour-sauna-boat-session/`, highlight: 'Waterfall views', blurb: 'Anchor in view of Silver Falls, reachable only by boat.' },
+  { id: 'v7', hours: 7, name: '7-Hour Croker Island Voyage', destination: 'Croker Island', area: 'Indian Arm', price: 4200, url: `${HV}/7-hour-sauna-boat-session/`, highlight: 'Upper Indian Arm', blurb: 'Deep into Indian Arm to Croker Island.' },
+  { id: 'v8', hours: 8, name: '8-Hour Granite Falls Expedition', destination: 'Granite Falls', area: 'Head of Indian Arm', price: 4800, url: `${HV}/8-hour-sauna-boat-session/`, highlight: 'Full-day waterfall trip', blurb: 'The full length of Indian Arm to Granite Falls.' },
 ];
 
 
