@@ -28,3 +28,20 @@ rail.addEventListener('scroll', updateArrows, {passive:true});
 new ResizeObserver(updateArrows).observe(rail);
 const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu')!;
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.open = false));
+
+const costTool = document.querySelector<HTMLElement>('#cost-tool')!;
+const route = costTool.querySelector<HTMLSelectElement>('#cost-route')!;
+const guests = costTool.querySelector<HTMLSelectElement>('#cost-guests')!;
+const result = costTool.querySelector<HTMLOutputElement>('output')!;
+const booking = costTool.querySelector<HTMLAnchorElement>('a')!;
+const dollars = new Intl.NumberFormat('en-CA', {
+  style: 'currency', currency: 'CAD', minimumFractionDigits: 0, maximumFractionDigits: 2
+});
+function updateEstimate() {
+  const total = Number(route.value);
+  result.value = dollars.format(total / Number(guests.value)) + ' per guest · ' + dollars.format(total) + ' per boat';
+  booking.href = route.selectedOptions[0].dataset.url!;
+}
+costTool.addEventListener('change', updateEstimate);
+updateEstimate();
+costTool.hidden = false;
