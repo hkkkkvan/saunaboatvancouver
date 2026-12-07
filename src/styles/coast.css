@@ -95,3 +95,17 @@
   .route.recommended .routeicon {grid-column:1;}
   .route .trip-cue {margin-top:2px;}
 }
+
+.guide-logo {display:inline-flex;align-items:center;gap:10px;line-height:1.08;font:700 clamp(18px,2.2vw,28px)/1 Georgia,serif;color:var(--ink);}
+.guide-logo span {color:var(--ink);}
+.guide-logo em {font-weight:400;color:#a8e7e4;}
+.guide-logo .icon {color:var(--cyan);flex:none;}
+.guide-source,.guide-link,.reading a {color:var(--cyan);text-decoration:underline;text-underline-offset:4px;}
+.guide-link {display:inline-block;margin-top:12px;padding:8px 0;font-weight:700;}
+.hero-copy .guide-credit {margin-top:16px;color:var(--muted);font-size:.84rem;}
+.reading h2,.reading h3 {font-family:Georgia,serif;line-height:1.15;}
+.reading h2 {font-size:clamp(1.65rem,3vw,2.4rem);margin:0 0 16px;}
+.reading h3 {margin:22px 0 8px;font-size:1.25rem;}
+.reading p {max-width:72ch;margin:8px 0;line-height:1.65;color:#d2e4ea;}
+@media(max-width:940px){.mastin>.guide-source {display:none;}}
+@media(max-width:700px){.mobile-menu {margin-left:auto;}.guide-logo {font-size:20px;}.guide-logo em {display:block;}footer {padding-bottom:22px;}}

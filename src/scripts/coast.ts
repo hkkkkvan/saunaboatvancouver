@@ -26,6 +26,5 @@ arrows.forEach(btn => btn.addEventListener('click', () => rail.scrollBy({
 })));
 rail.addEventListener('scroll', updateArrows, {passive:true});
 new ResizeObserver(updateArrows).observe(rail);
-new IntersectionObserver(([entry]) => document.querySelector('#sticky')!.classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.bottom < 0)).observe(document.querySelector('#hero-book')!);
 const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu')!;
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.open = false));
