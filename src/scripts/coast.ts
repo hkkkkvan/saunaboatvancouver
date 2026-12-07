@@ -1,4 +1,3 @@
-import { DOCK, VOYAGES } from '../data/site';
 const player = document.querySelector<HTMLDialogElement>('#player')!;
 const video = player.querySelector('video')!;
 const title = document.querySelector('#clip-title')!;
@@ -30,21 +29,3 @@ new ResizeObserver(updateArrows).observe(rail);
 new IntersectionObserver(([entry]) => document.querySelector('#sticky')!.classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.bottom < 0)).observe(document.querySelector('#hero-book')!);
 const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu')!;
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.open = false));
-const mapDetail = document.querySelector<HTMLDetailsElement>('#route-detail')!;
-const choice = document.querySelector<HTMLSelectElement>('#map-choice')!;
-let map: {select(id:string):void} | undefined;
-let requested = false;
-mapDetail.addEventListener('toggle', async () => {
-  if (!mapDetail.open || requested) return;
-  requested = true;
-  const status = document.querySelector<HTMLElement>('#map-status')!;
-  try {
-    const {createRouteMap} = await import('./routeMap');
-    map = createRouteMap(document.querySelector('#map')!, document.querySelector('#labels')!, VOYAGES, DOCK);
-    map.select(choice.value);
-    status.remove();
-  } catch {
-    status.textContent = '3D rendering is unavailable on this device. All destinations and booking links are listed above.';
-  }
-});
-choice.addEventListener('change', () => map?.select(choice.value));
