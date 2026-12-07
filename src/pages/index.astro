@@ -3,6 +3,7 @@ import Icon from '../components/Icon.astro';
 import { VOYAGES, OCCASIONS, BOOK_URL, CONTACT_URL, CITY_GUIDANCE_URL, CITY_CSO_URL } from '../data/site';
 import '../styles/coast.css';
 const home='https://saunaboatvancouver.ca/';
+const publisherName = 'iMedia Local Marketing Corporation';
 const siteName = 'Sauna Boat Vancouver Guide';
 const title = 'Hot Voyage routes, prices & amenities | ' + siteName;
 const description='A visitor’s guide to Hot Voyage sauna boats near Vancouver. Compare private charter routes, group costs, shared sessions, onboard amenities and False Creek swimming guidance.';
@@ -31,8 +32,9 @@ const faq=[
 ];
 ---
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0a1822"/><link rel="canonical" href={home}/><meta property="og:site_name" content={siteName}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={home}/><meta property="og:image" content={home+'media/hero.webp'}/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="/wave.svg"/><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':[
-  {'@type':'WebSite','@id':home+'#website',url:home,name:siteName},
-  {'@type':'WebPage','@id':home+'#guide',isPartOf:{'@id':home+'#website'},name:title,url:home,description,inLanguage:'en-CA',citation:[BOOK_URL,CITY_GUIDANCE_URL],about:{'@type':'Service',name:'Private sauna boat charters',provider:{'@type':'Organization',name:'Hot Voyage Floating Sauna Inc.',url:'https://www.hotvoyage.ca/'},areaServed:['Port Moody','Burrard Inlet','Indian Arm']}}]})}/></head>
+  {'@type':'Organization','@id':home+'#publisher',name:publisherName},
+  {'@type':'WebSite','@id':home+'#website',url:home,name:siteName,publisher:{'@id':home+'#publisher'}},
+  {'@type':'WebPage','@id':home+'#guide',isPartOf:{'@id':home+'#website'},publisher:{'@id':home+'#publisher'},name:title,url:home,description,inLanguage:'en-CA',citation:[BOOK_URL,CITY_GUIDANCE_URL],about:{'@type':'Service',name:'Private sauna boat charters',provider:{'@type':'Organization',name:'Hot Voyage Floating Sauna Inc.',url:'https://www.hotvoyage.ca/'},areaServed:['Port Moody','Burrard Inlet','Indian Arm']}}]})}/></head>
 <body><a href="#main" class="skip">Skip to guide</a>
 <header class="mast"><div class="shell mastin"><a href="#main" class="guide-logo" aria-label="Sauna Boat Vancouver Guide, home"><Icon name="waves" size={26}/><span>Sauna Boat <em>Vancouver Guide</em></span></a><nav aria-label="Main navigation">{nav.map(([id,n])=><a href={'#'+id}>{n}</a>)}</nav><a class="guide-source" href="#sources">About the guide</a><details class="mobile-menu"><summary aria-label="Site menu"><Icon name="menu"/></summary><nav aria-label="Mobile navigation">{nav.map(([id,n])=><a href={'#'+id}>{n}</a>)}<a href="#faq">FAQs</a><a href="#sources">About the guide</a></nav></details></div></header>
 <main id="main"><div class="shell intro">
@@ -64,7 +66,7 @@ const faq=[
 <section id="videos" class="band"><div class="shell"><div class="sectionhead"><h2>Hot Voyage video gallery</h2><div class="arrows"><button aria-label="Previous videos" data-step="-1">‹</button><button aria-label="Next videos" data-step="1">›</button></div></div><div id="reels">{clips.map(([n,img,file])=><a class="reel still" data-clip={n} href={mp4(file)}><img loading="lazy" src={'/media/'+img+'.webp'} width="576" height="1024" alt=""/><i><Icon name="play"/></i><span>{n}</span></a>)}</div></div></section>
 <section class="band" id="faq"><div class="shell"><div class="sectionhead"><h2>Visitor questions</h2><a class="textlink" href={CONTACT_URL}>Contact Hot Voyage</a></div><div class="faqs">{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 <section class="band reading" id="sources"><div class="shell"><h2>About this guide and its sources</h2>
-<p>Sauna Boat Vancouver Guide is published by the owner of Hot Voyage. This overview uses the operator’s published itineraries, rates, photos and videos. The group-cost examples divide the listed private charter rate by the number of guests.</p>
+<p>{publisherName} owns saunaboatvancouver.ca and publishes Sauna Boat Vancouver Guide. The guide draws on Hot Voyage’s publicly available itineraries, package descriptions and rates. Boat photos and videos come from Hot Voyage. The group-cost examples divide the listed private charter rate by the number of guests.</p>
 <p>For current prices and schedules, consult <a href={BOOK_URL}>Hot Voyage’s package listings</a>. For the False Creek swimming guidance, consult the <a href={CITY_GUIDANCE_URL+'#false-creek'}>City of Vancouver’s beaches guide</a>. Conditions at an Indian Arm anchorage depend on the location and the day.</p></div></section></main>
 <footer><div class="shell"><a href="#main" class="guide-logo" aria-label="Sauna Boat Vancouver Guide, home"><Icon name="waves" size={26}/><span>Sauna Boat <em>Vancouver Guide</em></span></a><a class="textlink" href="#sources">Sources and publisher</a></div></footer>
 <dialog id="player" aria-labelledby="clip-title"><div class="dialoghead"><b id="clip-title"></b><button aria-label="Close video" id="close">×</button></div><video controls playsinline preload="none"></video><a id="direct-video">Open video directly</a></dialog>
