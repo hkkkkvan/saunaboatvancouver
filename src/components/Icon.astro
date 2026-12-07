@@ -1,0 +1,9 @@
+---
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+const require = createRequire(import.meta.url);
+const {name, size = 24} = Astro.props;
+const markup = readFileSync(require.resolve('lucide-static/icons/' + name + '.svg'),'utf8');
+---
+<span aria-hidden="true" class="icon" style={`--icon-size:${size}px`} set:html={markup}/>
+<style>.icon{display:inline-flex;width:var(--icon-size);height:var(--icon-size);flex:none}.icon :global(svg){width:100%;height:100%;stroke-width:1.7}</style>
