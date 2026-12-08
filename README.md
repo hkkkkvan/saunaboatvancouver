@@ -1,29 +1,8 @@
-# saunaboatvancouver.ca
+# Sauna Boat Vancouver
+Mobile-first Astro landing page for saunaboatvancouver.ca. Run `npm ci` and `npm run dev` locally, or `npm run build` to generate the static site in `dist/`. Serve the contents of that directory from the domain root.
 
-Single-page, mobile-first landing page that sends Google Ads visitors to book a private sauna boat with Hot Voyage.
+The landing page is in `src/pages/index.astro`, its responsive styles in `src/styles/coast.css`, and package destinations and booking links in `src/data/site.ts`. Page navigation and booking links work without JavaScript.
 
-Built with [Astro](https://astro.build), Three.js (3D route map, loaded only when it scrolls near) and GSAP (map camera and route animation). The first screen is plain HTML and CSS, so the offer and booking button appear before any 3D code loads.
+Local WebP photographs and video posters were sourced from Hot Voyage's published gallery and packages pages for this preview. The False Creek image is an illustrative crop from the supplied design reference. Replace it with a location-confirmed photograph before launch. Video links use the operator's published MP4s and load only on demand.
 
-## Run it
-
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
-```
-
-## Where things live
-
-- `src/data/site.ts`: all voyages, prices, occasions, inclusions and booking links (from hotvoyage.ca, checked 2026-12-06). Update prices here.
-- `src/pages/index.astro`: page layout and styles.
-- `src/components/Art.astro`: placeholder illustrations.
-- `src/scripts/routeMap.ts`: 3D route map (hand-traced, approximate geography; not a navigation chart).
-- `src/scripts/picker.ts`: duration picker, sticky mobile button, video carousel.
-
-## To swap before launch
-
-- Hero gallery: boat at anchor photo, cedar sauna interior photo, short guest video (currently illustrations).
-- False Creek card: a correctly labelled, licensed False Creek waterfront photo.
-- Video carousel: Hot Voyage guest videos.
-- Confirm permission to use Hot Voyage photos and videos, and confirm all prices and links against https://www.hotvoyage.ca/packages/.
-- Add analytics / Google Ads conversion tracking on the booking buttons.
+Production metadata targets https://saunaboatvancouver.ca/. The private design preview is separate. Paid advertising tracking has not been configured.
